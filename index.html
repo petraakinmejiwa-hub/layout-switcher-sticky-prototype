@@ -210,6 +210,11 @@
   .lh{column-gap:2px}
   .lh .name{font-size:12px;line-height:14px}
   .lh .pin{margin-left:6px}
+
+  /* Card view: HTML chip row on top, image's own 48px chip row cropped away */
+  .table.card-top{border-radius:8px 8px 0 0}
+  .cards{overflow:hidden}
+  .cards img{margin-top:-48px}
 </style>
 </head>
 <body>
@@ -356,7 +361,8 @@ function render(){
   const market=sp.markets.find(x=>x.id===st.market)||sp.markets[0]; st.market=market.id;
   const cols=market.cols; document.documentElement.style.setProperty('--odds-w',ODDS_W[cols.length]+'px');
   const marketRow=`<div class="market"><div class="fixed"><button class="chip live" data-live aria-pressed="${st.liveOnly}">${ICON.live}Live</button><span class="vline"></span></div><div class="chips">${sp.markets.map(x=>`<button class="chip" data-market="${x.id}" aria-pressed="${x.id===st.market}">${x.label}</button>`).join('')}</div></div>`;
-  if(!st.compact){ $('#list').innerHTML=`<div class="cards"><img src="assets/card-view.png" alt="Card view"></div>`; return; }
+  // Card view: the same live chip row as the table view, then the card list image with its own (larger) chip row cropped off
+  if(!st.compact){ $('#list').innerHTML=`<div class="table card-top">${marketRow}</div><div class="cards"><img src="assets/card-view.png" alt="Card view"></div>`; return; }
   let leagues=sp.leagues.slice();
   if(st.pinned){ const i=leagues.findIndex(l=>l.id===st.pinned); if(i>0) leagues.unshift(leagues.splice(i,1)[0]); }
   leagues=leagues.map(l=>({...l,matches:l.matches.filter(m=>!st.liveOnly||m.live)})).filter(l=>l.matches.length);
