@@ -202,6 +202,14 @@
   .sport-chips .chip{gap:6px}
   .chip svg{width:12px;height:12px;flex:0 0 12px}
   .chip.live svg{width:6px;height:6px;flex-basis:6px}
+
+  /* The header image is 12px taller than the 54px bar; clip it so it can't cover the sticky league row */
+  .appbar .bar{overflow:hidden}
+  /* League names fit in full: 12px, and only 2px between the name and the 1 X 2 labels.
+     The pin keeps its 8px gap, so the labels stay over the odds columns. */
+  .lh{column-gap:2px}
+  .lh .name{font-size:12px;line-height:14px}
+  .lh .pin{margin-left:6px}
 </style>
 </head>
 <body>
