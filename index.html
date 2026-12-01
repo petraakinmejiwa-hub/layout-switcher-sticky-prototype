@@ -159,6 +159,24 @@
   .toast svg{flex:0 0 24px}
   .proto-note{max-width:375px;margin:14px auto 0;flex:0 0 auto;color:#6c6c78;font:500 11px Inter,sans-serif;text-align:center}
   @media (max-width:599px){.proto-note{display:none}}
+
+  /* Smaller filter chips (proportions from Figma 1318-38055): ~26 high, 12px labels */
+  .sport-chips{padding:10px 8px 6px;gap:6px}
+  .chip{height:26px;padding:0 10px;gap:6px;font:500 12px/14px Roboto}
+  .chip svg{width:13px;height:13px;flex:0 0 13px}
+  .market{height:40px}
+  .market .fixed{padding:7px 6px 7px 8px;gap:6px}
+  .market .fixed .vline{height:20px}
+  .market .chips{padding:7px 8px 7px 0}
+  .market .chip{border-radius:8px}
+  .chip.live{gap:6px}
+  .chip.live svg{width:6px;height:6px;flex-basis:6px}
+
+  /* Split odds: the new price stays centred on the same line as the other odds;
+     the struck-through old price sits small in the cell (below for split-up, above for split-down). */
+  .odd .prev{position:absolute;left:0;right:0;text-align:center;font-size:10px;line-height:12px}
+  .odd.split-up .prev{bottom:12px}
+  .odd.split-down .prev{top:12px}
 </style>
 </head>
 <body>
