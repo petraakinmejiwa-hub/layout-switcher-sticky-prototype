@@ -231,6 +231,12 @@
 <script>
 // Icons exported from the Figma library (SVG)
 const ICON={
+ volley:'<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" fill="#EEF0F4"/><path d="M8 .5C8 5 5 8 1.2 10.8M8 8c3.9-.4 6.3 1.6 7.3 3.4M8 8C6.4 4.5 8.3 1.8 11 1.2" stroke="#4a4f5c" stroke-width="1.1"/></svg>',
+ handball:'<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" fill="#F2C94C"/><path d="M2 5.5c4 1 8 1 12 0M2 10.5c4-1 8-1 12 0M8 .5v15" stroke="#4a4f5c" stroke-width="1.1"/></svg>',
+ floorball:'<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" fill="#EEF0F4"/><g fill="#4a4f5c"><circle cx="5" cy="5" r="1.2"/><circle cx="11" cy="5" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="5" cy="11" r="1.2"/><circle cx="11" cy="11" r="1.2"/></g></svg>',
+ darts:'<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" fill="#2B2F38"/><circle cx="8" cy="8" r="5" fill="#E2412A"/><circle cx="8" cy="8" r="2.6" fill="#EEF0F4"/><circle cx="8" cy="8" r="1" fill="#2FBF45"/></svg>',
+ esports:'<svg viewBox="0 0 16 16" fill="none"><rect x=".8" y="4" width="14.4" height="8.5" rx="4.2" fill="#8E7CF0"/><path d="M4.5 6.6v3M3 8.1h3" stroke="#fff" stroke-width="1.1"/><circle cx="10.5" cy="7.3" r=".9" fill="#fff"/><circle cx="12" cy="9" r=".9" fill="#fff"/></svg>',
+ baseball:'<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" fill="#EEF0F4"/><path d="M4 2c1.6 3.6 1.6 8.4 0 12M12 2c-1.6 3.6-1.6 8.4 0 12" stroke="#E2412A" stroke-width="1.1" stroke-dasharray="1.3 1"/></svg>',
  stream:'<svg viewBox="0 0 14 14" fill="none"><path d="M12.602 1.575C12.9714 1.57501 13.2708 1.93435 13.2709 2.37764V8.79612C13.2709 9.23943 12.9714 9.59875 12.602 9.59876H8.42138C8.32905 9.59878 8.25418 9.68866 8.25416 9.79945V10.7527C8.25416 10.8635 8.32904 10.9534 8.42138 10.9534H9.25748C9.48836 10.9534 9.67552 11.1781 9.67552 11.4551V11.9238C9.67552 12.2009 9.48836 12.4255 9.25748 12.4255H4.74257C4.51168 12.4255 4.32452 12.2009 4.32452 11.9238V11.4551C4.32452 11.1781 4.51168 10.9534 4.74257 10.9534H5.57866C5.671 10.9534 5.74588 10.8635 5.74588 10.7527V9.79945C5.74586 9.68866 5.67099 9.59878 5.57866 9.59876H1.39806C1.02865 9.59875 0.729191 9.23943 0.729187 8.79612V2.37764C0.72922 1.93435 1.02867 1.57501 1.39806 1.575H12.602ZM1.97523 2.44815C1.836 2.44819 1.72315 2.58162 1.72315 2.74618V8.31148C1.72315 8.47604 1.836 8.60947 1.97523 8.60951L12.0008 8.54961C12.14 8.54958 12.2529 8.41615 12.2529 8.25158V2.74618C12.2529 2.58162 12.14 2.44819 12.0008 2.44815H1.97523Z" fill="#DFDFE6"/><path d="M8.91405 5.09841C9.21979 5.25019 9.21979 5.69657 8.91405 5.84835L5.91695 7.33625C5.64699 7.47027 5.33323 7.26872 5.33323 6.96128V3.98548C5.33323 3.67804 5.64699 3.47649 5.91695 3.61051L8.91405 5.09841Z" fill="#DFDFE6"/></svg>',
  starOff:'<svg viewBox="0 0 24 24" fill="none"><path d="M10.7837 4.74886C11.2337 3.66704 12.7662 3.66705 13.2162 4.74886L14.7378 8.40726C14.7654 8.47381 14.828 8.51928 14.8999 8.52504L18.8494 8.84168C20.0173 8.93531 20.4909 10.3928 19.6011 11.155L16.5919 13.7327C16.5372 13.7796 16.5133 13.8532 16.53 13.9233L17.4494 17.7774C17.7212 18.917 16.4814 19.8178 15.4815 19.2071L12.1001 17.1418C12.0386 17.1042 11.9613 17.1042 11.8998 17.1418L8.51839 19.2071C7.51849 19.8178 6.27867 18.917 6.55052 17.7774L7.46986 13.9233C7.48659 13.8532 7.46268 13.7796 7.40794 13.7327L4.3988 11.155C3.50897 10.3928 3.98255 8.93531 5.15046 8.84168L9.10001 8.52504C9.17186 8.51928 9.23444 8.47381 9.26212 8.40726L10.7837 4.74886ZM12.1774 5.1809C12.1118 5.02303 11.8881 5.02304 11.8225 5.1809L10.3009 8.8393C10.1112 9.29536 9.68227 9.60697 9.18991 9.64644L5.24036 9.96308C5.06993 9.97674 5.00083 10.1894 5.13068 10.3006L8.13982 12.8783C8.51494 13.1996 8.67877 13.7038 8.56416 14.1843L7.64482 18.0384C7.60515 18.2047 7.78607 18.3361 7.93197 18.247L11.3133 16.1817C11.7349 15.9242 12.265 15.9242 12.6865 16.1817L16.0679 18.247C16.2138 18.3361 16.3947 18.2047 16.3551 18.0384L15.4357 14.1843C15.3211 13.7038 15.4849 13.1996 15.8601 12.8783L18.8692 10.3006C18.9991 10.1894 18.9299 9.97674 18.7595 9.96308L14.81 9.64644C14.3176 9.60697 13.8887 9.29536 13.699 8.8393L12.1774 5.1809Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D0D0D2"/></svg>',
  starOn:'<svg viewBox="0 0 24 24" fill="none"><path d="M13.2163 4.74886C12.7663 3.66705 11.2338 3.66704 10.7839 4.74886L9.26224 8.40726C9.23456 8.47381 9.17198 8.51928 9.10013 8.52504L5.15058 8.84168C3.98267 8.93531 3.5091 10.3928 4.39892 11.155L7.40806 13.7327C7.4628 13.7796 7.48671 13.8532 7.46999 13.9233L6.55064 17.7774C6.27879 18.917 7.51861 19.8178 8.51851 19.2071L11.8999 17.1418C11.9614 17.1042 12.0387 17.1042 12.1003 17.1418L15.4816 19.2071C16.4815 19.8178 17.7213 18.917 17.4495 17.7774L16.5301 13.9233C16.5134 13.8532 16.5373 13.7796 16.5921 13.7327L19.6012 11.155C20.491 10.3928 20.0175 8.93531 18.8496 8.84168L14.9 8.52504C14.8282 8.51928 14.7656 8.47381 14.7379 8.40726L13.2163 4.74886Z" fill="#FFDB01"/></svg>',
@@ -306,7 +312,13 @@ const SPORTS={
       M('L. Musetti','A. Zverev','14:30',[1.62,2.30],{more:112})]}
   ]},
   hockey:{label:'Hokej',icon:'hockey',markets:[{id:'mw',label:'Match Winner',cols:['1','X','2']}],leagues:[]},
-  basket:{label:'Basketbal',icon:'basket',markets:[{id:'mw',label:'Match Winner',cols:['1','2']}],leagues:[]}
+  basket:{label:'Basketbal',icon:'basket',markets:[{id:'mw',label:'Match Winner',cols:['1','2']}],leagues:[]},
+  volley:{label:'Volejbal',icon:'volley',markets:[{id:'mw',label:'Match Winner',cols:['1','2']}],leagues:[]},
+  handball:{label:'Házená',icon:'handball',markets:[{id:'mw',label:'Match Winner',cols:['1','X','2']}],leagues:[]},
+  floorball:{label:'Florbal',icon:'floorball',markets:[{id:'mw',label:'Match Winner',cols:['1','X','2']}],leagues:[]},
+  darts:{label:'Šipky',icon:'darts',markets:[{id:'mw',label:'Match Winner',cols:['1','2']}],leagues:[]},
+  esports:{label:'E-sporty',icon:'esports',markets:[{id:'mw',label:'Match Winner',cols:['1','2']}],leagues:[]},
+  baseball:{label:'Baseball',icon:'baseball',markets:[{id:'mw',label:'Match Winner',cols:['1','2']}],leagues:[]}
 };
 const ODDS_W={3:132,2:104,1:96};
 
@@ -321,7 +333,7 @@ function oddsFor(m,market){
 }
 function render(){
   const sp=SPORTS[st.sport];
-  $('#sports').innerHTML=['football','hockey','tennis','basket'].map(k=>[k,SPORTS[k]]).map(([k,s])=>`<button class="chip" data-sport="${k}" aria-pressed="${k===st.sport}">${ICON[s.icon]}${s.label}</button>`).join('');
+  $('#sports').innerHTML=['football','hockey','tennis','basket','volley','handball','floorball','darts','esports','baseball'].map(k=>[k,SPORTS[k]]).map(([k,s])=>`<button class="chip" data-sport="${k}" aria-pressed="${k===st.sport}">${ICON[s.icon]}${s.label}</button>`).join('');
   const market=sp.markets.find(x=>x.id===st.market)||sp.markets[0]; st.market=market.id;
   const cols=market.cols; document.documentElement.style.setProperty('--odds-w',ODDS_W[cols.length]+'px');
   const marketRow=`<div class="market"><div class="fixed"><button class="chip live" data-live aria-pressed="${st.liveOnly}">${ICON.live}Live</button><span class="vline"></span></div><div class="chips">${sp.markets.map(x=>`<button class="chip" data-market="${x.id}" aria-pressed="${x.id===st.market}">${x.label}</button>`).join('')}</div></div>`;
