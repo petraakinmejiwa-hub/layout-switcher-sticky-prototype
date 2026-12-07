@@ -27,7 +27,7 @@
     const f=e.target.closest('.fab');
     if(f){ e.preventDefault(); f.classList.add('go'); setTimeout(()=>{ location.href=f.getAttribute('href'); },160); return; }
     const t=e.target.closest('[data-toast]');
-    if(t){ e.preventDefault(); toast(t.dataset.toast+" isn't part of this prototype"); }
+    if(t){ e.preventDefault(); (typeof window.toast==='function'?window.toast:toast)(t.dataset.toast+" isn't part of this prototype"); }
     const top=e.target.closest('[data-top]');
     if(top){ e.preventDefault(); const sc=matchMedia('(min-width:600px)').matches?$('#scroller'):document.scrollingElement; sc.scrollTo({top:0,behavior:'smooth'}); }
   });

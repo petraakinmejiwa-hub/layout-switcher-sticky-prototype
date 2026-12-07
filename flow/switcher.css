@@ -16,3 +16,14 @@
 @keyframes fab-spin{to{transform:rotate(360deg)}}
 @keyframes fab-ball{0%,60%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-5px) rotate(-25deg)}40%{transform:translateY(0) rotate(-40deg)}50%{transform:translateY(-2px) rotate(-40deg)}}
 @media (prefers-reduced-motion:reduce){.fab::after,.fab svg{animation:none}}
+
+/* Fortuna header used on every page (Home's: logo | gift, Login, Register), split into its logo half and
+   buttons half so it stretches to any frame width over a plain brand-yellow middle */
+.ftn-bar{display:flex;justify-content:space-between;align-items:center;background:#ffdb01;height:52px}
+/* --hz = frame width / 402, so the logo and buttons come out the same physical size on every page */
+.ftn-bar>span{zoom:var(--hz,1)}
+.ftn-bar>span{position:relative;height:52px;background:url(img/home-bar.png) no-repeat;background-size:402px 52px}
+.ftn-bar .l{width:150px;background-position:0 0}
+.ftn-bar .r{width:190px;background-position:100% 0}
+.ftn-bar .r a{position:absolute;top:6px;height:40px;border-radius:10px}
+.ftn-bar .r a:active{background:rgba(0,0,0,.08)}

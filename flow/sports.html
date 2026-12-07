@@ -28,11 +28,11 @@
 
   /* The design is 375 wide; .phone is zoomed (JS) to fill the device width.
      Phone: fills the real screen. Desktop: shown inside an iPhone 16 (393×852 pt). */
-  :root{--safe-b:env(safe-area-inset-bottom,0px);--status-h:0px;--sw-h:0px;--appbar-h:calc(var(--status-h) + 54px + var(--sw-h))}
+  :root{--safe-b:env(safe-area-inset-bottom,0px);--status-h:0px;--sw-h:0px;--appbar-h:calc(var(--status-h) + 52px + var(--sw-h))}
   .phone{position:relative;width:375px;margin:0 auto;min-height:100vh;background:var(--bg)}
   .status16,.home-ind,.island{display:none}
   @media (min-width:600px){
-    :root{--status-h:52px;--safe-b:32px;--appbar-h:calc(var(--status-h) + 54px + var(--sw-h))}  /* 54pt status bar / 34pt home area, in design px */
+    :root{--status-h:52px;--safe-b:32px;--appbar-h:calc(var(--status-h) + 52px + var(--sw-h))}  /* 54pt status bar / 34pt home area, in design px */
     html,body{height:100%;overflow:hidden}
     body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
     .device{position:relative;flex:0 0 auto;width:393px;height:852px;border-radius:55px;overflow:hidden;background:var(--bg);
@@ -229,6 +229,8 @@
   /* Flow: switcher row sits under the yellow bar inside the sticky header */
   .appbar .switcher{position:absolute;left:0;right:0;top:calc(var(--status-h) + 54px)}
   .nav img{height:48px}
+  .appbar .bar{height:52px}
+  .ftn-bar{--hz:0.9328}
 </style>
 <link rel="stylesheet" href="switcher.css">
 </head>
@@ -243,7 +245,7 @@
       <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.4c2.2 0 4.2.85 5.7 2.25l1.1-1.15A9.6 9.6 0 0 0 8 .8 9.6 9.6 0 0 0 1.2 3.5l1.1 1.15A8 8 0 0 1 8 2.4Zm0 3.2c1.35 0 2.6.5 3.55 1.35l1.1-1.15A6.5 6.5 0 0 0 8 4a6.5 6.5 0 0 0-4.65 1.8l1.1 1.15A5 5 0 0 1 8 5.6Zm0 3.2c.5 0 .97.18 1.35.48L8 10.7 6.65 9.28C7.03 8.98 7.5 8.8 8 8.8Z"/></svg>
       <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" opacity=".4"/></svg>
     </span></div>
-    <div class="bar"><img src="../assets/top-header.png" alt="Fortuna"></div>
+    <div class="bar ftn-bar" role="img" aria-label="Fortuna"><span class="l"></span><span class="r"><a href="#" data-toast="Rewards" aria-label="Rewards" style="left:8px;width:32px"></a><a href="#" data-toast="Login" aria-label="Login" style="left:40px;width:62px"></a><a href="#" data-toast="Register" aria-label="Register" style="left:104px;width:78px"></a></span></div>
   </header>
   <main id="main">
     <div class="h-scroll heroes">
