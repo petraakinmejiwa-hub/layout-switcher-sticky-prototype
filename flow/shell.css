@@ -1,0 +1,55 @@
+/* Phone shell for the image-based pages (home, casino). Each page sets --w to its Figma frame width. */
+:root{--brand:#ffdb01;--safe-b:env(safe-area-inset-bottom,0px);--status-h:0px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#050507;color:#fff;font-family:Inter,Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{overscroll-behavior-y:none}
+@media (max-width:599px){html,body{overflow-x:hidden}}
+img{display:block;max-width:none}
+a,button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none}
+
+.phone{position:relative;width:var(--w);margin:0 auto;min-height:100vh;background:var(--page-bg)}
+.status16,.home-ind,.island{display:none}
+.scroller{scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+@media (min-width:600px){
+  :root{--status-h:52px;--safe-b:32px}
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .device{position:relative;flex:0 0 auto;width:393px;height:852px;border-radius:55px;overflow:hidden;background:var(--page-bg);
+    box-shadow:0 0 0 2px #3a3a40,0 0 0 11px #121214,0 0 0 12px #2c2c31,0 30px 80px rgba(0,0,0,.6)}
+  .phone{min-height:0;height:calc(852px / var(--k));overflow:hidden}
+  .scroller{height:100%;overflow-y:auto;overscroll-behavior:contain}
+  .status16{display:flex;position:absolute;top:0;left:0;right:0;height:var(--status-h);align-items:center;justify-content:space-between;padding:0 30px 0 38px;font:600 15px/1 Inter,-apple-system,sans-serif;color:#000;z-index:2}
+  .status16 .icons{display:flex;gap:6px;align-items:center}
+  .island{display:block;position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;border-radius:19px;background:#000;z-index:60}
+  .home-ind{display:block;position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:139px;height:5px;border-radius:3px;background:#fff;z-index:60}
+  .nav,.toast{position:absolute}
+}
+
+/* Header (Figma export, status bar cropped off; the iPhone 16 status bar sits above it) */
+.appbar{position:sticky;top:0;z-index:30;background:var(--brand);padding-top:var(--status-h)}
+.bar{position:relative;height:var(--bar-h)}
+.bar img{width:100%;height:100%}
+
+/* Scrolling page content (Figma export) with tap targets laid over it */
+main{padding-bottom:calc(var(--nav-h) + var(--safe-b))}
+.page{position:relative}
+.page>img{width:100%;height:auto}
+.hot{position:absolute;display:block;border-radius:12px}
+.hot:active{background:rgba(255,255,255,.10)}
+
+/* Bottom nav (Figma export) with tap targets */
+.nav{position:fixed;left:0;bottom:0;width:var(--w);height:calc(var(--nav-h) + var(--safe-b));background:var(--nav-bg);z-index:40;overflow:hidden}
+.nav img{position:absolute;left:0;bottom:var(--safe-b);width:100%;height:var(--nav-img-h)}
+.nav .hits{position:absolute;left:0;right:0;bottom:var(--safe-b);height:var(--nav-h);display:flex}
+.nav .hits>*{flex:1}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 16px);transform:translate(-50%,20px);width:calc(100% - 32px);max-width:343px;background:#18181e;border-radius:8px;padding:10px 12px;font:500 13px Roboto,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:600px){.nav,.toast{position:absolute}}
+.proto-note{max-width:393px;margin:14px auto 0;color:#6c6c78;font:500 11px Inter,sans-serif;text-align:center}
+@media (max-width:599px){.proto-note{display:none}}
+
+/* Touch cursor: a translucent finger-sized circle over the phone; smaller and darker while pressed */
+.device,.device *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='13' fill='rgba(140,140,150,0.45)' stroke='rgba(255,255,255,0.85)' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, pointer}
+.device:active,.device *:active{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='10' fill='rgba(90,90,100,0.6)' stroke='rgba(255,255,255,0.9)' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, pointer}
