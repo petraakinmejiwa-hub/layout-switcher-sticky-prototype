@@ -23,15 +23,9 @@
   window.flowToast=toast;
 
   document.addEventListener('click',e=>{
-    // Switcher: slide the highlight across, then open the other product
-    const s=e.target.closest('.seg a');
-    if(s){
-      e.preventDefault();
-      if(s.getAttribute('aria-current')==='page') return;
-      s.closest('.seg').dataset.active=s.dataset.to;
-      setTimeout(()=>{ location.href=s.getAttribute('href'); },230);
-      return;
-    }
+    // Sports <-> Casino round button: press-in animation, then open the other product
+    const f=e.target.closest('.fab');
+    if(f){ e.preventDefault(); f.classList.add('go'); setTimeout(()=>{ location.href=f.getAttribute('href'); },160); return; }
     const t=e.target.closest('[data-toast]');
     if(t){ e.preventDefault(); toast(t.dataset.toast+" isn't part of this prototype"); }
     const top=e.target.closest('[data-top]');

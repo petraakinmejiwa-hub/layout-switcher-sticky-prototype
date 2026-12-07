@@ -28,7 +28,7 @@
 
   /* The design is 375 wide; .phone is zoomed (JS) to fill the device width.
      Phone: fills the real screen. Desktop: shown inside an iPhone 16 (393×852 pt). */
-  :root{--safe-b:env(safe-area-inset-bottom,0px);--status-h:0px;--sw-h:44px;--appbar-h:calc(var(--status-h) + 54px + var(--sw-h))}
+  :root{--safe-b:env(safe-area-inset-bottom,0px);--status-h:0px;--sw-h:0px;--appbar-h:calc(var(--status-h) + 54px + var(--sw-h))}
   .phone{position:relative;width:375px;margin:0 auto;min-height:100vh;background:var(--bg)}
   .status16,.home-ind,.island{display:none}
   @media (min-width:600px){
@@ -244,7 +244,6 @@
       <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" opacity=".4"/></svg>
     </span></div>
     <div class="bar"><img src="../assets/top-header.png" alt="Fortuna"></div>
-    <div class="switcher"><nav class="seg" data-active="sports" aria-label="Switch between Sports and Casino"><span class="thumb"></span><a href="sports.html" data-to="sports" aria-current="page" ><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.8l2.5 1.8-1 2.9H6.5l-1-2.9z"/><path d="M8 1.5v3.3M10.5 6.6l3.2-1M9.5 9.5l1.9 3M6.5 9.5l-1.9 3M5.5 6.6l-3.2-1"/></svg>Sports</a><a href="casino.html" data-to="casino"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/></svg>Casino</a></nav></div>
   </header>
   <main id="main">
     <div class="h-scroll heroes">
@@ -262,11 +261,12 @@
   </main>
  </div>
   <nav class="nav" id="nav"><img id="navImg" src="img/nav-sport.png" alt=""><div class="hits" id="navHits"></div></nav>
+  <a class="fab" href="casino.html" aria-label="Go to Casino"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#0e0e11" stroke="#c9a24a" stroke-width="1"/><circle cx="16" cy="16" r="11" fill="none" stroke="#1f1f24" stroke-width="6"/><circle cx="16" cy="16" r="11" fill="none" stroke="#d2252a" stroke-width="6" stroke-dasharray="4.32 4.32"/><circle cx="16" cy="16" r="7.6" fill="#2a2a30" stroke="#c9a24a" stroke-width="1"/><path d="M16 10.6v10.8M10.6 16h10.8" stroke="#e8c66a" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.9" fill="#e8c66a"/></svg></a>
   <div class="toast" id="toast" role="status"><span id="toastIcon"></span><span id="toastText"></span></div>
 </div>
 <div class="home-ind"></div>
 </div>
-<p class="proto-note">Sports · switch to Casino with the toggle at the top, or Vegas / Home in the nav · scroll the list: the league name changes, 1 X 2 stays · tap odds, ☆, pins, chips, Compact</p>
+<p class="proto-note">Sports · tap the round roulette button (bottom right) to switch to Casino · scroll the list: the league name changes, 1 X 2 stays · tap odds, ☆, pins, chips, Compact</p>
 
 <script>
 // Icons exported from the Figma library (SVG)
