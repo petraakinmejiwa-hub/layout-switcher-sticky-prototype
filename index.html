@@ -216,11 +216,12 @@
   .cards{overflow:hidden}
   .cards img{margin-top:-48px}
 
-  /* Slimmer Compact switch: 40x20 track, 14px knob */
+  /* Small switch: thin 34x14 track, 20px knob overlapping it */
   .switch{width:52px}
-  .switch i{width:40px;height:20px;border-radius:10px}
-  .switch i::after{top:3px;left:23px;width:14px;height:14px}
-  .switch[aria-checked="false"] i::after{left:3px}
+  .switch i{width:34px;height:14px;border-radius:7px;background:color-mix(in srgb,var(--brand) 45%,transparent)}
+  .switch i::after{top:-3px;left:17px;width:20px;height:20px;background:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  .switch[aria-checked="false"] i{background:color-mix(in srgb,var(--text-2) 40%,transparent);box-shadow:none}
+  .switch[aria-checked="false"] i::after{left:-3px;background:#fff}
 
   /* Touch cursor: a translucent finger-sized circle over the phone (like a Figma prototype); smaller and darker while pressed */
   .device,.device *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='13' fill='rgba(140,140,150,0.45)' stroke='rgba(255,255,255,0.85)' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, pointer}
