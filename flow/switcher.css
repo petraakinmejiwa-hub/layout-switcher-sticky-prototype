@@ -12,7 +12,7 @@
 .fab::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px #ffdb01;animation:fab-pulse 2.4s ease-out infinite;pointer-events:none}
 @keyframes fab-pulse{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(1.45);opacity:0}}
 .fab[data-icon="roulette"] svg{animation:fab-spin 5s linear infinite}
-.fab[data-icon="ball"] svg{animation:fab-ball 2.4s ease-in-out infinite}
+.fab[data-icon="ball"] svg{width:42px;height:42px;animation:fab-ball 2.4s ease-in-out infinite}
 @keyframes fab-spin{to{transform:rotate(360deg)}}
 @keyframes fab-ball{0%,60%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-5px) rotate(-25deg)}40%{transform:translateY(0) rotate(-40deg)}50%{transform:translateY(-2px) rotate(-40deg)}}
 @media (prefers-reduced-motion:reduce){.fab::after,.fab svg{animation:none}}
