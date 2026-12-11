@@ -230,6 +230,9 @@
   /* Flow: switcher row sits under the yellow bar inside the sticky header */
   .appbar .switcher{position:absolute;left:0;right:0;top:calc(var(--status-h) + 54px)}
   .nav img{height:48px}
+  .nav .navcrops{position:absolute;left:0;right:0;bottom:var(--safe-b);height:48px;display:flex}
+  .nav .navcrops span{flex:1;display:flex;justify-content:center}
+  .nav .navcrops i{display:block;width:62.5px;height:48px;background:url(img/nav-sport.png) no-repeat;background-size:375px 48px}
   .appbar .bar{height:52px}
   .ftn-bar{--hz:0.9328}
 </style>
@@ -263,7 +266,7 @@
     <div id="list"></div>
   </main>
  </div>
-  <nav class="nav" id="nav"><img id="navImg" src="img/nav-sport.png" alt=""><div class="hits" id="navHits"></div></nav>
+  <nav class="nav" id="nav"><div class="navcrops"><span><i style="background-position:0.0px 0"></i></span><span><i style="background-position:-62.5px 0"></i></span><span><i style="background-position:-125.0px 0"></i></span><span><i style="background-position:-187.5px 0"></i></span><span><i style="background-position:-312.5px 0"></i></span></div><div class="hits" id="navHits"></div></nav>
   <a class="fab" data-icon="roulette" href="casino.html" aria-label="Go to Casino"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#0e0e11" stroke="#c9a24a" stroke-width="1"/><circle cx="16" cy="16" r="11" fill="none" stroke="#1f1f24" stroke-width="6"/><circle cx="16" cy="16" r="11" fill="none" stroke="#d2252a" stroke-width="6" stroke-dasharray="4.32 4.32"/><circle cx="16" cy="16" r="7.6" fill="#2a2a30" stroke="#c9a24a" stroke-width="1"/><path d="M16 10.6v10.8M10.6 16h10.8" stroke="#e8c66a" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.9" fill="#e8c66a"/></svg></a>
   <div class="toast" id="toast" role="status"><span id="toastIcon"></span><span id="toastText"></span></div>
 </div>
@@ -462,7 +465,7 @@ function updateBar(){
 const _render=render; render=function(){ _render(); updateBar(); };
 addEventListener('scroll',updateBar,{passive:true});
 $('#scroller').addEventListener('scroll',updateBar,{passive:true});
-$('#navHits').innerHTML=['Home','Live','Sport','Tickets','Vegas','Menu'].map(l=>`<button data-tab="${l.toLowerCase()}" aria-label="${l}"></button>`).join('');
+$('#navHits').innerHTML=['Home','Live','Sport','Tickets','Menu'].map(l=>`<button data-tab="${l.toLowerCase()}" aria-label="${l}"></button>`).join('');
 render();
 </script>
 <script>window.FLOW_OWN_FIT=true;</script>
