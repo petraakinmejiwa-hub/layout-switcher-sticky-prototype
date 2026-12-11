@@ -8,6 +8,14 @@
 .fab svg{width:26px;height:26px;display:block}
 .fab:active,.fab.go{transform:scale(.92)}
 @media (min-width:600px){.fab{position:absolute}}
+/* Animated variant (?anim): a soft yellow ring pulse and a small icon sway every 4s */
+.fab-anim .fab::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px #ffdb01;opacity:0;pointer-events:none;animation:fab-ring 4s ease-out 1s infinite}
+.fab-anim .fab svg{animation:fab-sway 4s ease-in-out 1s infinite;transform-origin:50% 50%}
+.fab-anim .fab[data-icon="roulette"] svg{animation-name:fab-turn}
+@keyframes fab-ring{0%{transform:scale(1);opacity:.7}35%,100%{transform:scale(1.35);opacity:0}}
+@keyframes fab-sway{0%,60%,100%{transform:none}70%{transform:rotate(-14deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-4deg)}}
+@keyframes fab-turn{0%,60%{transform:none}85%,100%{transform:rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.fab-anim .fab::after,.fab-anim .fab svg{animation:none}}
 
 /* BetGPT: icon in the yellow header (left of Rewards) opens the BetGPT screen exported from Figma */
 .ftn-bar .r a.gpt{left:-28px;width:32px;display:grid;place-items:center}

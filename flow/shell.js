@@ -2,6 +2,14 @@
 (function(){
   const $=s=>document.querySelector(s);
 
+  // Animated variant: open any flow page with ?anim (e.g. casino.html?anim). It carries across the flow pages; ?anim=0 turns it off.
+  const q=new URLSearchParams(location.search);
+  // Coming in from outside the flow without ?anim means the plain (static) link, so reset it.
+  const fromFlow=document.referrer.startsWith(location.origin+location.pathname.replace(/[^/]*$/,''));
+  if(q.has('anim')) sessionStorage.setItem('fabAnim',q.get('anim')==='0'?'':'1');
+  else if(!fromFlow) sessionStorage.removeItem('fabAnim');
+  if(sessionStorage.getItem('fabAnim')) document.documentElement.classList.add('fab-anim');
+
   // Pages with their own scaling (sports.html) set window.FLOW_OWN_FIT.
   // Otherwise zoom the Figma frame width (--w) to the device: real screen width on phones, iPhone 16 (393x852) on desktop.
   function fitPhone(){
